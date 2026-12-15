@@ -1,0 +1,17 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: разбор и анализ табеля (ПР №5, вариант 9)", labelloc="t", fontsize=14, fontcolor="#3B2F63"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F5F3FF", color="#4C3B8B", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#4A4468"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#4C3B8B"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#4C3B8B"];
+    n1 [shape=box, style="rounded,filled", label="1. split(\";\", -1) -> 5 токенов (R1)"];
+    d1 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="tokens.length == 5?"];
+    e1 [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="throw IAE (структура)"];
+    n2 [shape=box, style="rounded,filled", label="2. Цикл i=0..4: regex ^0*[0-9]+$ (Вар. 9)\nparseInt и проверка [0, 16]"];
+    d2 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="Все 5 значений валидны?"];
+    e2 [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="throw IAE (позиция i+1)"];
+    n3 [shape=box, style="rounded,filled", fillcolor="#EDE9FE", label="3. total, average, overtimeDays, weeklyOvertime\nи addFormattedTimesheet (Пн..Пт)"];
+    start -> n1 -> d1; d1 -> e1 [label="Нет"]; d1 -> n2 [label="Да"];
+    n2 -> d2; d2 -> e2 [label="Нет"]; d2 -> n3 [label="Да"]; e1 -> end; e2 -> end; n3 -> end;
+}
