@@ -1,0 +1,12 @@
+type;distanceKm;weightKg;orderAmount;expected
+STANDARD;12;4.5;12000;OK:cost=600.0
+STANDARD;5;1.0;500;OK:cost=500.0
+EXPRESS;5;1.2;4000;OK:cost=1040.0
+EXPRESS;20;5.0;10000;OK:cost=2100.0
+PICKUP;0;10;8000;OK:cost=0.0
+STANDARD;10;25;5000;SKIP:weight exceeds limit
+EXPRESS;5;15;3000;SKIP:weight exceeds limit
+SCHEDULED;10;5;1000;OK:cost=400.0
+SCHEDULED;25;60;15000;OK:cost=1000.0
+SCHEDULED;0;1;500;OK:cost=0.0
+SCHEDULED;-5;5;1000;SKIP:negative distance
