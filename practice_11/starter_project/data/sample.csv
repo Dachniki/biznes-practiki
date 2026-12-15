@@ -1,0 +1,11 @@
+inn;name;email;address
+1234567890;ООО Альфа;alpha@example.com;г. Москва, ул. Тверская, 12
+123456789012;ИП Соколов;sokolov@example.com;г. Казань, ул. Баумана, 5
+9876543210;АО Восток;vostok@example.ru;г. Пермь, пр. Ленина, 40
+12345678901;Короткий ИНН;badinn@example.com;г. Москва, ул. Мира, 1
+12345abc90;Буквы ИНН;letters@example.com;г. Москва, ул. Мира, 2
+7711223344;Нет собаки;no_at_sign;г. Москва, ул. Мира, 3
+7711223345;Пустой адрес;noaddr@example.com;
+7711223346;Длинный адрес;longaddr@example.com;Очень длинный адрес больше двухсот символов XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+1234567890;Дубликат ИНН;dup@example.com;г. Москва, ул. Садовая, 8
+5555555555;Финиш;finish@example.com;г. Самара, ул. Победы, 9
