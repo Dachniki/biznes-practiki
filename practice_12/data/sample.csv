@@ -1,0 +1,9 @@
+id;manager;region;amount;expected
+S-01;Ivanov;Moscow;150000.0;OK
+S-02;Petrov;SPb;80000.0;OK
+S-03;Ivanov;Moscow;240000.0;MAX_MOSCOW
+S-04;Sidorov;Kazan;30000.0;OK
+S-05;Orlova;SPb;175000.0;MAX_SPB
+S-06;Kuznetsov;Kazan;120000.0;MAX_KAZAN
+S-07;Ivanov;Moscow;95000.0;OK
+S-08;Petrov;Novosibirsk;210000.0;MAX_NSK

@@ -1,0 +1,15 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: бронирование с буфером 20 мин (ПР №13, вариант 9)", labelloc="t", fontsize=14, fontcolor="#3B2F63"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F5F3FF", color="#4C3B8B", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#4A4468"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#4C3B8B"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#4C3B8B"];
+    n1 [shape=box, style="rounded,filled", label="1. Заявка (id, room, start, end, now)"];
+    d1 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="R1 (end>start), R2 (15м..8ч), R5 (>= now)?"];
+    d2 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="isAvailable (R3) и соблюдён\nбуфер 20 минут до/после (Вар. 9)?"];
+    err [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="throw IllegalArgumentException"];
+    ok [shape=box, style="rounded,filled", fillcolor="#EDE9FE", label="2. repo.save(Booking)\naddUtilization -> доля от 1440 мин"];
+    start -> n1 -> d1; d1 -> err [label="Нет"]; d1 -> d2 [label="Да"];
+    d2 -> err [label="Нет"]; d2 -> ok [label="Да"]; err -> end; ok -> end;
+}

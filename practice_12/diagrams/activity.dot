@@ -1,0 +1,13 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: аналитика продаж Stream API (ПР №12, вариант 9)", labelloc="t", fontsize=14, fontcolor="#3B2F63"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F5F3FF", color="#4C3B8B", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#4A4468"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#4C3B8B"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#4C3B8B"];
+    n1 [shape=box, style="rounded,filled", label="1. Получить List&lt;Sale&gt; sales (R1: не изменять)"];
+    n2 [shape=box, style="rounded,filled", label="2. topSales: filter(amount >= min) -> sorted(desc) -> limit -> collect"];
+    n3 [shape=box, style="rounded,filled", fillcolor="#EDE9FE", label="3. Региональные отчёты (Вар. 9):\nmaxSaleByRegion: groupingBy(region, maxBy)\ncountSalesByRegion: groupingBy(region, counting)"];
+    n4 [shape=box, style="rounded,filled", label="4. Менеджерский отчёт и среднее (totalsByManager, averageByRegion)"];
+    start -> n1 -> n2 -> n3 -> n4 -> end;
+}
