@@ -1,0 +1,21 @@
+digraph ClassDiagram {
+    graph [dpi=330, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.4", nodesep="0.45", ranksep="0.62",
+           label="Диаграмма классов (ПР №15, вариант 9)", labelloc="t", fontsize=14, fontcolor="#3B2F63"];
+    node [shape=record, fontname="Arial", fontsize=10, style="filled", fillcolor="#FAF9FF", color="#4C3B8B", penwidth=1.3];
+    edge [fontname="Arial", fontsize=9, color="#4A4468"];
+    ChannelType [fillcolor="#EDF2F7", label="{«enum»\nChannelType|EMAIL, SMS, INTERNAL}"];
+    Priority [fillcolor="#EDE9FE", label="{«enum»\nPriority (Вар. 9)|LOW, NORMAL, HIGH}"];
+    NotificationRequest [fillcolor="#EDF2F7", label="{«record»\nNotificationRequest|+ type, recipient, message\l+ priority: Priority (Вар. 9)\l}"];
+    NotificationResult [fillcolor="#EDF2F7", label="{«record»\nNotificationResult|+ success, details}"];
+    NotificationChannel [fillcolor="#EBF8FF", label="{«interface»\nNotificationChannel|+ supports(r), send(r)}"];
+    EmailChannel [label="{EmailChannel|+ supports, send}"];
+    SmsChannel [label="{SmsChannel|+ supports, send}"];
+    InternalChannel [label="{InternalChannel|+ supports, send}"];
+    ChannelFactory [fillcolor="#FFF7E6", label="{ChannelFactory|+ get(t): NotificationChannel}"];
+    NotificationService [fillcolor="#FFF7E6", label="{NotificationService|- factory|+ notify(r): NotificationResult}"];
+    SelfCheck [fillcolor="#F0FFF4", label="{SelfCheck|+ addHighPriorityCount(r): int\l+ main(args): void\l}"];
+    EmailChannel -> NotificationChannel [arrowhead=empty, style=dashed];
+    SmsChannel -> NotificationChannel [arrowhead=empty, style=dashed];
+    InternalChannel -> NotificationChannel [arrowhead=empty, style=dashed];
+    ChannelFactory -> NotificationChannel [style=dashed]; NotificationService -> ChannelFactory;
+}

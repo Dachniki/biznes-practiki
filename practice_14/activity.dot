@@ -1,0 +1,14 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: расчёт и тестирование премии (ПР №14, вариант 9)", labelloc="t", fontsize=14, fontcolor="#3B2F63"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F5F3FF", color="#4C3B8B", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#4A4468"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#4C3B8B"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#4C3B8B"];
+    n1 [shape=box, style="rounded,filled", label="1. Граничные случаи: kpi 79.99/80.0,\nпотолок 20000 (Вар. 9), salary -1/0, rating 0/1/5/6"];
+    d1 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="Параметры валидны (R2)?"];
+    err [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="throw IAE (assertThrows)"];
+    n2 [shape=box, style="rounded,filled", fillcolor="#EDE9FE", label="2. Расчёт rawBonus (kpi>=80 -> 0.15)\nbonus = Math.min(20000.0, rawBonus) (Вар. 9)"];
+    n3 [shape=box, style="rounded,filled", label="3. JUnit 5 (@CsvSource addParameterizedBoundaryTest)\nи SelfCheck (22 PASS)"];
+    start -> n1 -> d1; d1 -> err [label="Нет"]; d1 -> n2 [label="Да"]; err -> n3 -> end; n2 -> n3;
+}

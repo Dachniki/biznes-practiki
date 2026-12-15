@@ -1,0 +1,10 @@
+type;recipient;message;priority
+EMAIL;user@example.com;Welcome;LOW
+SMS;+79990001122;Verification code;HIGH
+INTERNAL;u-100;Urgent task;HIGH
+EMAIL;boss@example.com;Report ready;NORMAL
+EMAIL;bad-email;Invalid email;HIGH
+SMS;89990001122;No plus;NORMAL
+INTERNAL;;Empty recipient;LOW
+EMAIL;admin@example.com;;HIGH
+INTERNAL;sec-01;Security notice;HIGH
