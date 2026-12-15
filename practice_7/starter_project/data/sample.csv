@@ -1,0 +1,9 @@
+productId;name;price;quantity;expected
+M01;Monitor;32990.40;2;OK:qty=2
+K01;Keyboard;4500.25;5;OK:qty=5
+U01;USB Cable;350.30;3;OK:qty=3
+;Blank;100.00;1;SKIP:blank id
+X01;Zero;0.00;1;SKIP:price<=0
+M01;Monitor Extra;32990.40;1;OK:merged,qty=3
+S01;Mouse Pad;499.60;1;OK:qty=1
+TOTAL;positions=4;roundedSum=123023;;
